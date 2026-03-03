@@ -19,6 +19,11 @@
   --sider-bg: #ffffff;
 }
 
+[data-theme="light"] body {
+  background-color: #ffffff;
+  color: rgba(0, 0, 0, 0.88);
+}
+
 /* Dark theme */
 [data-theme="dark"] {
   --bg-primary: #141414;
@@ -37,6 +42,11 @@
   --card-bg: #1f1f1f;
   --header-bg: #141414;
   --sider-bg: #141414;
+}
+
+[data-theme="dark"] body {
+  background-color: #141414;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 /* Apply theme variables to Ant Design components */
@@ -149,8 +159,112 @@
 [data-theme="dark"] h3,
 [data-theme="dark"] h4,
 [data-theme="dark"] h5,
-[data-theme="dark"] h6,
-[data-theme="dark"] p,
-[data-theme="dark"] span {
+[data-theme="dark"] h6 {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .ant-descriptions-item-label {
+  color: var(--text-secondary) !important;
+  background: var(--bg-tertiary) !important;
+}
+
+[data-theme="dark"] .ant-descriptions-item-content {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .ant-descriptions-bordered .ant-descriptions-item-label,
+[data-theme="dark"] .ant-descriptions-bordered .ant-descriptions-item-content {
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .ant-segmented {
+  background: var(--bg-tertiary) !important;
+}
+
+[data-theme="dark"] .ant-segmented-item {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .ant-segmented-item-selected {
+  background: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .ant-card-head {
+  color: var(--text-primary) !important;
+  border-bottom-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .ant-card-body {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .ant-radio-button-wrapper {
+  background: var(--bg-secondary) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .ant-radio-button-wrapper-checked {
+  background: var(--accent-color) !important;
+  border-color: var(--accent-color) !important;
+}
+
+[data-theme="dark"] .ant-tag {
+  background: var(--bg-tertiary);
+  border-color: var(--border-color);
   color: var(--text-primary);
+}
+
+[data-theme="dark"] .ant-spin-text {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .ant-alert {
+  background: var(--bg-secondary) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .ant-alert-message,
+[data-theme="dark"] .ant-alert-description {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .ant-empty-description {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .ant-dropdown-menu {
+  background: var(--bg-secondary) !important;
+}
+
+[data-theme="dark"] .ant-dropdown-menu-item {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .ant-dropdown-menu-item:hover {
+  background: var(--bg-tertiary) !important;
+}
+
+[data-theme="dark"] .page-container {
+  background: var(--bg-primary) !important;
+}
+
+[data-theme="dark"] .statistics-page,
+[data-theme="dark"] .health-page,
+[data-theme="dark"] .theme-page {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .stat-card {
+  background: var(--bg-secondary) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .stat-card-title {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .stat-card-value {
+  color: var(--text-primary) !important;
 }

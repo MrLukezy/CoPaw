@@ -185,8 +185,8 @@ export default function Sidebar({ selectedKey }: SidebarProps) {
     <Sider
       width={260}
       style={{
-        background: "#fff",
-        borderRight: "1px solid #f0f0f0",
+        background: "var(--sider-bg, #fff)",
+        borderRight: "1px solid var(--border-color, #f0f0f0)",
         height: "100vh",
         overflow: "auto",
       }}
@@ -210,7 +210,7 @@ export default function Sidebar({ selectedKey }: SidebarProps) {
           <span
             style={{
               fontSize: 11,
-              color: "#bbb",
+              color: "var(--text-muted, #bbb)",
               fontWeight: 400,
               lineHeight: 1,
             }}

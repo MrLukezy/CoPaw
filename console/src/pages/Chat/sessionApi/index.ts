@@ -180,7 +180,7 @@ function convertMessages(
 function chatSpecToSession(chat: ChatSpec): ExtendedSession {
   return {
     id: chat.id,
-    name: (chat as ChatSpec & { name?: string }).name || "New Chat",
+    name: chat.name || "New Chat",
     sessionId: chat.session_id,
     userId: chat.user_id,
     channel: chat.channel,
@@ -370,7 +370,7 @@ class SessionApi implements IAgentScopeRuntimeWebUISessionAPI {
       // 调用后端 API 更新会话名称
       if (session.id && session.name) {
         try {
-          await api.updateChat(session.id, { name: session.name } as any);
+          await api.updateChat(session.id, { id: session.id, name: session.name });
         } catch (error) {
           console.error("Failed to update session name on backend:", error);
         }

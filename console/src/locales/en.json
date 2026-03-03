@@ -388,12 +388,21 @@
     "totalInputToken": "Input Tokens",
     "totalOutputToken": "Output Tokens",
     "totalMessages": "Messages",
+    "totalSessions": "Sessions",
     "dataPeriod": "Data Period",
     "tokenConsumption": "Token Consumption",
-    "avgResponseTime": "Avg Response Time",
+    "messageTrend": "Message Trend",
+    "avgResponseTime": "Avg Response",
     "noData": "No data available",
     "noResponseData": "No response time data",
-    "loadError": "Failed to load statistics"
+    "loadError": "Failed to load statistics",
+    "recentSessions": "Recent Sessions",
+    "sessionName": "Session Name",
+    "channel": "Channel",
+    "userId": "User ID",
+    "createdAt": "Created At",
+    "updatedAt": "Updated At",
+    "noSessions": "No sessions found"
   },
   "about": {
     "title": "About",

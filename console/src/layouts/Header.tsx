@@ -38,11 +38,11 @@ export default function Header({ selectedKey }: HeaderProps) {
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        background: "#fff",
-        borderBottom: "1px solid #f0f0f0",
+        background: "var(--header-bg, #fff)",
+        borderBottom: "1px solid var(--border-color, #f0f0f0)",
       }}
     >
-      <span style={{ fontSize: 18, fontWeight: 500 }}>
+      <span style={{ fontSize: 18, fontWeight: 500, color: "var(--text-primary)" }}>
         {t(keyToLabel[selectedKey] || "nav.chat")}
       </span>
       <Space size="middle">
