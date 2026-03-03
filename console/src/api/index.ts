@@ -16,6 +16,8 @@ import { workspaceApi } from "./modules/workspace";
 import { localModelApi } from "./modules/localModel";
 import { ollamaModelApi } from "./modules/ollamaModel";
 import { mcpApi } from "./modules/mcp";
+import { healthApi } from "./modules/health";
+import { statsApi } from "./modules/stats";
 
 export const api = {
   // Root
@@ -56,6 +58,12 @@ export const api = {
 
   // MCP Clients
   ...mcpApi,
+
+  // Health
+  ...healthApi,
+
+  // Stats
+  ...statsApi,
 };
 
 export default api;

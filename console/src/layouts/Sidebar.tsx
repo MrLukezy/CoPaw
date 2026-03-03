@@ -19,6 +19,10 @@ import {
   Settings,
   Plug,
   Building2,
+  BarChart2,
+  Info,
+  Activity,
+  Palette,
 } from "lucide-react";
 
 const { Sider } = Layout;
@@ -35,6 +39,10 @@ const keyToPath: Record<string, string> = {
   environments: "/environments",
   "agent-config": "/agent-config",
   "pixel-office": "/pixel-office",
+  statistics: "/statistics",
+  health: "/health",
+  theme: "/theme",
+  about: "/about",
 };
 
 interface SidebarProps {
@@ -93,6 +101,16 @@ export default function Sidebar({ selectedKey }: SidebarProps) {
           label: t("nav.cronJobs"),
           icon: <CalendarClock size={16} />,
         },
+        {
+          key: "statistics",
+          label: t("nav.statistics"),
+          icon: <BarChart2 size={16} />,
+        },
+        {
+          key: "health",
+          label: t("nav.health"),
+          icon: <Activity size={16} />,
+        },
       ],
     },
     {
@@ -137,6 +155,11 @@ export default function Sidebar({ selectedKey }: SidebarProps) {
           label: t("nav.environments"),
           icon: <Globe size={16} />,
         },
+        {
+          key: "theme",
+          label: t("nav.theme"),
+          icon: <Palette size={16} />,
+        },
       ],
     },
     {
@@ -148,6 +171,11 @@ export default function Sidebar({ selectedKey }: SidebarProps) {
           key: "pixel-office",
           label: t("nav.pixelOffice"),
           icon: <Building2 size={16} />,
+        },
+        {
+          key: "about",
+          label: t("nav.about"),
+          icon: <Info size={16} />,
         },
       ],
     },

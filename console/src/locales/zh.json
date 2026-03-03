@@ -31,6 +31,7 @@
     "channels": "频道",
     "sessions": "会话",
     "cronJobs": "定时任务",
+    "statistics": "消息统计",
     "agent": "智能体",
     "workspace": "工作区",
     "skills": "技能",
@@ -40,7 +41,10 @@
     "models": "模型",
     "environments": "环境变量",
     "fun": "趣味",
-    "pixelOffice": "像素办公室"
+    "pixelOffice": "像素办公室",
+    "health": "健康监测",
+    "theme": "主题切换",
+    "about": "关于"
   },
   "pixelOffice": {
     "title": "像素办公室",
@@ -364,5 +368,53 @@
     "chatDisabledMessage": "聊天功能已禁用，因为未配置模型。请配置模型以启用聊天功能。",
     "configureNow": "配置模型",
     "modelNotConfigured": "请先在设置中配置模型后再使用聊天功能"
+  },
+  "theme": {
+    "switchToLight": "切换到亮色模式",
+    "switchToDark": "切换到暗色模式"
+  },
+  "gateway": {
+    "title": "Gateway",
+    "checking": "检测中...",
+    "healthy": "Gateway 运行正常",
+    "unhealthy": "Gateway 异常",
+    "fetchError": "获取状态失败"
+  },
+  "statistics": {
+    "title": "消息统计",
+    "daily": "按天",
+    "weekly": "按周",
+    "monthly": "按月",
+    "totalInputToken": "输入 Token",
+    "totalOutputToken": "输出 Token",
+    "totalMessages": "消息数量",
+    "dataPeriod": "数据周期",
+    "tokenConsumption": "Token 消耗趋势",
+    "avgResponseTime": "平均响应时间",
+    "noData": "暂无数据",
+    "noResponseData": "暂无响应时间数据",
+    "loadError": "加载统计数据失败"
+  },
+  "about": {
+    "title": "关于",
+    "description": "CoPaw Console - 智能体管理控制台"
+  },
+  "health": {
+    "title": "健康监测",
+    "healthy": "运行正常",
+    "unhealthy": "运行异常",
+    "status": "状态",
+    "online": "在线",
+    "offline": "离线",
+    "uptime": "运行时间",
+    "version": "版本",
+    "lastCheck": "最后检测时间",
+    "error": "错误信息"
+  },
+  "themePage": {
+    "title": "主题切换",
+    "description": "选择您喜欢的界面主题",
+    "light": "亮色模式",
+    "dark": "暗色模式"
   }
 }

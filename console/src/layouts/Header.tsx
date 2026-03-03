@@ -1,5 +1,7 @@
-import { Layout } from "antd";
+import { Layout, Space } from "antd";
 import LanguageSwitcher from "../components/LanguageSwitcher";
+import ThemeSwitcher from "../components/ThemeSwitcher";
+import GatewayHealth from "../components/GatewayHealth";
 import { useTranslation } from "react-i18next";
 
 const { Header: AntHeader } = Layout;
@@ -15,6 +17,10 @@ const keyToLabel: Record<string, string> = {
   workspace: "nav.workspace",
   models: "nav.models",
   environments: "nav.environments",
+  statistics: "nav.statistics",
+  health: "nav.health",
+  theme: "nav.theme",
+  about: "nav.about",
 };
 
 interface HeaderProps {
@@ -39,7 +45,11 @@ export default function Header({ selectedKey }: HeaderProps) {
       <span style={{ fontSize: 18, fontWeight: 500 }}>
         {t(keyToLabel[selectedKey] || "nav.chat")}
       </span>
-      <LanguageSwitcher />
+      <Space size="middle">
+        <GatewayHealth />
+        <ThemeSwitcher />
+        <LanguageSwitcher />
+      </Space>
     </AntHeader>
   );
 }

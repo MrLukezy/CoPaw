@@ -1,0 +1,47 @@
+.gateway-health {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 16px;
+  background: var(--bg-secondary, #f5f5f5);
+  border: 1px solid var(--border-color, #f0f0f0);
+  cursor: help;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.gateway-health:hover {
+  border-color: var(--accent-color, #1677ff);
+}
+
+.gateway-health-icon {
+  transition: color 0.2s ease;
+}
+
+.gateway-health-icon.healthy {
+  color: var(--success-color, #52c41a);
+}
+
+.gateway-health-icon.unhealthy {
+  color: var(--error-color, #ff4d4f);
+}
+
+.gateway-health-label {
+  color: var(--text-secondary, rgba(0, 0, 0, 0.65));
+  font-weight: 500;
+}
+
+.gateway-health-badge {
+  cursor: help;
+}
+
+/* Dark theme overrides */
+[data-theme="dark"] .gateway-health {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .gateway-health-label {
+  color: var(--text-secondary);
+}

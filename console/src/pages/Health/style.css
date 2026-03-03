@@ -1,0 +1,34 @@
+.health-page {
+  padding: 24px;
+}
+
+.health-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.health-card {
+  max-width: 600px;
+}
+
+.health-loading {
+  display: flex;
+  justify-content: center;
+  padding: 48px;
+}
+
+.health-status {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.health-tag {
+  font-size: 16px;
+  padding: 8px 24px;
+}
+
+.health-details {
+  margin-top: 16px;
+}

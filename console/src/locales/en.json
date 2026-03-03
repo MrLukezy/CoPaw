@@ -31,6 +31,7 @@
     "channels": "Channels",
     "sessions": "Sessions",
     "cronJobs": "Cron Jobs",
+    "statistics": "Statistics",
     "agent": "Agent",
     "workspace": "Workspace",
     "skills": "Skills",
@@ -40,7 +41,10 @@
     "models": "Models",
     "environments": "Environments",
     "fun": "Fun",
-    "pixelOffice": "Pixel Office"
+    "pixelOffice": "Pixel Office",
+    "health": "Health Monitor",
+    "theme": "Theme",
+    "about": "About"
   },
   "pixelOffice": {
     "title": "Pixel Office",
@@ -364,5 +368,53 @@
     "chatDisabledMessage": "Chat functionality is disabled because no model is configured. Please configure a model to enable chat.",
     "configureNow": "Configure Model",
     "modelNotConfigured": "Please configure a model in Settings before using chat"
+  },
+  "theme": {
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode"
+  },
+  "gateway": {
+    "title": "Gateway",
+    "checking": "Checking...",
+    "healthy": "Gateway is healthy",
+    "unhealthy": "Gateway is unhealthy",
+    "fetchError": "Failed to fetch status"
+  },
+  "statistics": {
+    "title": "Statistics",
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "monthly": "Monthly",
+    "totalInputToken": "Input Tokens",
+    "totalOutputToken": "Output Tokens",
+    "totalMessages": "Messages",
+    "dataPeriod": "Data Period",
+    "tokenConsumption": "Token Consumption",
+    "avgResponseTime": "Avg Response Time",
+    "noData": "No data available",
+    "noResponseData": "No response time data",
+    "loadError": "Failed to load statistics"
+  },
+  "about": {
+    "title": "About",
+    "description": "CoPaw Console - Agent Management Dashboard"
+  },
+  "health": {
+    "title": "Health Monitor",
+    "healthy": "Healthy",
+    "unhealthy": "Unhealthy",
+    "status": "Status",
+    "online": "Online",
+    "offline": "Offline",
+    "uptime": "Uptime",
+    "version": "Version",
+    "lastCheck": "Last Check",
+    "error": "Error"
+  },
+  "themePage": {
+    "title": "Theme Settings",
+    "description": "Choose your preferred interface theme",
+    "light": "Light Mode",
+    "dark": "Dark Mode"
   }
 }
