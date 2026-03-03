@@ -21,6 +21,10 @@
     "copyFailed": "Failed to copy to clipboard",
     "contentPlaceholder": "Enter content..."
   },
+  "chat": {
+    "thinking": "Thinking",
+    "pleaseWait": "Please wait..."
+  },
   "nav": {
     "chat": "Chat",
     "control": "Control",

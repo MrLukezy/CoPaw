@@ -1,0 +1,171 @@
+/* 机器人思考动画 */
+@keyframes robotBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes dotPulse {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes gearSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 容器 */
+.thinkingContainer {
+  position: fixed;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* 思考机器人指示器 */
+.thinkingIndicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(97, 92, 237, 0.15), 0 0 0 1px rgba(97, 92, 237, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.robotIcon {
+  position: relative;
+  width: 40px;
+  height: 44px;
+  animation: robotBounce 1s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.robotBody {
+  width: 32px;
+  height: 24px;
+  background: linear-gradient(180deg, #615CED 0%, #4F4AD4 100%);
+  border-radius: 6px 6px 10px 10px;
+  position: absolute;
+  bottom: 0;
+  left: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(97, 92, 237, 0.3);
+}
+
+.robotEye {
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border-radius: 50%;
+  animation: dotPulse 1.2s ease-in-out infinite;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+  
+  &:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+}
+
+.robotHead {
+  width: 28px;
+  height: 18px;
+  background: linear-gradient(180deg, #7B77F5 0%, #615CED 100%);
+  border-radius: 8px 8px 4px 4px;
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  box-shadow: 0 2px 6px rgba(97, 92, 237, 0.2);
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+  }
+}
+
+.robotAntenna {
+  width: 3px;
+  height: 8px;
+  background: #615CED;
+  border-radius: 2px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  
+  &::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+    border-radius: 50%;
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: dotPulse 0.8s ease-in-out infinite;
+    box-shadow: 0 0 8px rgba(255, 107, 107, 0.5);
+  }
+}
+
+.thinkingText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.thinkingTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gearIcon {
+  width: 16px;
+  height: 16px;
+  animation: gearSpin 2s linear infinite;
+  color: #615CED;
+}
+
+.thinkingDots {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background: linear-gradient(135deg, #615CED 0%, #7B77F5 100%);
+  border-radius: 50%;
+  animation: dotPulse 1.4s ease-in-out infinite;
+  
+  &:nth-child(2) { animation-delay: 0.2s; }
+  &:nth-child(3) { animation-delay: 0.4s; }
+}
+
+.thinkingSubtext {
+  font-size: 12px;
+  color: #888;
+  margin-left: 4px;
+}

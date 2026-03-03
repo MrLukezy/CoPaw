@@ -21,6 +21,10 @@
     "copyFailed": "复制到剪贴板失败",
     "contentPlaceholder": "输入内容..."
   },
+  "chat": {
+    "thinking": "正在思考中",
+    "pleaseWait": "请稍候..."
+  },
   "nav": {
     "chat": "聊天",
     "control": "控制",

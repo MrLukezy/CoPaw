@@ -11,6 +11,7 @@ import sessionApi from "./sessionApi";
 import { useLocalStorageState } from "ahooks";
 import defaultConfig, { DefaultConfig } from "./OptionsPanel/defaultConfig";
 import Weather from "./Weather";
+import ThinkingIndicator from "./ThinkingIndicator";
 import { getApiUrl, getApiToken } from "../../api/config";
 import { providerApi } from "../../api/modules/provider";
 import "./index.module.less";
@@ -29,6 +30,7 @@ export default function ChatPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [showModelPrompt, setShowModelPrompt] = useState(false);
+  const [isThinking, setIsThinking] = useState(false);
   const [optionsConfig] = useLocalStorageState<OptionsConfig>(
     "agent-scope-runtime-webui-options",
     {
@@ -107,11 +109,55 @@ export default function ChatPage() {
       }
 
       const url = optionsConfig?.api?.baseURL || getApiUrl("/agent/process");
-      return fetch(url, {
-        method: "POST",
-        headers,
-        body: JSON.stringify(requestBody),
-      });
+      
+      // 开始思考
+      setIsThinking(true);
+      
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          headers,
+          body: JSON.stringify(requestBody),
+        });
+        
+        // 创建一个包装的 response 来监听流结束
+        const originalBody = response.body;
+        if (originalBody) {
+          const reader = originalBody.getReader();
+          const stream = new ReadableStream({
+            async start(controller) {
+              try {
+                while (true) {
+                  const { done, value } = await reader.read();
+                  if (done) {
+                    setIsThinking(false);
+                    controller.close();
+                    break;
+                  }
+                  // 收到第一个数据块时关闭思考指示器
+                  setIsThinking(false);
+                  controller.enqueue(value);
+                }
+              } catch (error) {
+                setIsThinking(false);
+                controller.error(error);
+              }
+            },
+          });
+          
+          return new Response(stream, {
+            headers: response.headers,
+            status: response.status,
+            statusText: response.statusText,
+          });
+        }
+        
+        setIsThinking(false);
+        return response;
+      } catch (error) {
+        setIsThinking(false);
+        throw error;
+      }
     };
 
     return {
@@ -139,6 +185,7 @@ export default function ChatPage() {
   return (
     <div style={{ height: "100%", width: "100%" }}>
       <AgentScopeRuntimeWebUI options={options} />
+      <ThinkingIndicator visible={isThinking} />
 
       <Modal open={showModelPrompt} closable={false} footer={null} width={480}>
         <Result
