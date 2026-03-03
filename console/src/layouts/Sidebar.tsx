@@ -18,6 +18,7 @@ import {
   Globe,
   Settings,
   Plug,
+  Building2,
 } from "lucide-react";
 
 const { Sider } = Layout;
@@ -33,6 +34,7 @@ const keyToPath: Record<string, string> = {
   models: "/models",
   environments: "/environments",
   "agent-config": "/agent-config",
+  "pixel-office": "/pixel-office",
 };
 
 interface SidebarProps {
@@ -47,6 +49,7 @@ export default function Sidebar({ selectedKey }: SidebarProps) {
     "control-group",
     "agent-group",
     "settings-group",
+    "fun-group",
   ]);
   const [version, setVersion] = useState<string>("");
 
@@ -136,6 +139,18 @@ export default function Sidebar({ selectedKey }: SidebarProps) {
         },
       ],
     },
+    {
+      key: "fun-group",
+      label: t("nav.fun"),
+      icon: <Sparkles size={16} />,
+      children: [
+        {
+          key: "pixel-office",
+          label: t("nav.pixelOffice"),
+          icon: <Building2 size={16} />,
+        },
+      ],
+    },
   ];
 
   return (
@@ -144,6 +159,8 @@ export default function Sidebar({ selectedKey }: SidebarProps) {
       style={{
         background: "#fff",
         borderRight: "1px solid #f0f0f0",
+        height: "100vh",
+        overflow: "auto",
       }}
     >
       <div

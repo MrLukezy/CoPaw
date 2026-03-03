@@ -38,7 +38,16 @@
     "agentConfig": "运行配置",
     "settings": "设置",
     "models": "模型",
-    "environments": "环境变量"
+    "environments": "环境变量",
+    "fun": "趣味",
+    "pixelOffice": "像素办公室"
+  },
+  "pixelOffice": {
+    "title": "像素办公室",
+    "description": "查看您的智能体在像素办公室中工作的场景",
+    "agentCount": "当前办公室中有 {{count}} 个智能体",
+    "working": "{{count}} 个正在工作",
+    "idle": "全部空闲"
   },
   "workspace": {
     "title": "工作区",

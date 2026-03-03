@@ -38,7 +38,16 @@
     "agentConfig": "Configuration",
     "settings": "Settings",
     "models": "Models",
-    "environments": "Environments"
+    "environments": "Environments",
+    "fun": "Fun",
+    "pixelOffice": "Pixel Office"
+  },
+  "pixelOffice": {
+    "title": "Pixel Office",
+    "description": "Watch your agents working in a pixel-art office",
+    "agentCount": "{{count}} agents currently in the office",
+    "working": "{{count}} working",
+    "idle": "All idle"
   },
   "workspace": {
     "title": "WorkSpace",

@@ -14,6 +14,7 @@ import WorkspacePage from "../../pages/Agent/Workspace";
 import MCPPage from "../../pages/Agent/MCP";
 import ModelsPage from "../../pages/Settings/Models";
 import EnvironmentsPage from "../../pages/Settings/Environments";
+import PixelOfficePage from "../../pages/PixelOffice";
 
 const { Content } = Layout;
 
@@ -29,6 +30,7 @@ const pathToKey: Record<string, string> = {
   "/models": "models",
   "/environments": "environments",
   "/agent-config": "agent-config",
+  "/pixel-office": "pixel-office",
 };
 
 export default function MainLayout() {
@@ -62,6 +64,7 @@ export default function MainLayout() {
               <Route path="/models" element={<ModelsPage />} />
               <Route path="/environments" element={<EnvironmentsPage />} />
               <Route path="/agent-config" element={<AgentConfigPage />} />
+              <Route path="/pixel-office" element={<PixelOfficePage />} />
               <Route path="/" element={<Chat />} />
             </Routes>
           </div>
