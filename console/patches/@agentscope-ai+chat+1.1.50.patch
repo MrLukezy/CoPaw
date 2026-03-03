@@ -1,0 +1,84 @@
+diff --git a/node_modules/@agentscope-ai/chat/lib/AgentScopeRuntimeWebUI/core/Sessions/index.js b/node_modules/@agentscope-ai/chat/lib/AgentScopeRuntimeWebUI/core/Sessions/index.js
+index cf010f1..62c06a1 100644
+--- a/node_modules/@agentscope-ai/chat/lib/AgentScopeRuntimeWebUI/core/Sessions/index.js
++++ b/node_modules/@agentscope-ai/chat/lib/AgentScopeRuntimeWebUI/core/Sessions/index.js
+@@ -9,7 +9,7 @@ import { ChatAnywhereInputContext } from "../Context/ChatAnywhereInputContext";
+ import { useProviderContext } from "../../..";
+ import { useChatAnywhereOptions } from "../Context/ChatAnywhereOptionsContext";
+ import React, { useContext, useMemo } from "react";
+-import { SparkDeleteLine, SparkOperateLeftLine, SparkOperateRightLine, SparkPlusLine } from "@agentscope-ai/icons";
++import { SparkDeleteLine, SparkEditLine, SparkOperateLeftLine, SparkOperateRightLine, SparkPlusLine } from "@agentscope-ai/icons";
+ import { HistoryPanel } from "../../..";
+ import { ChatAnyWhereLayoutContext } from "../Context/ChatAnywhereLayoutContext";
+ import cls from 'classnames';
+@@ -120,7 +120,8 @@ export function InnerList(props) {
+   });
+   var _useChatAnywhereSessi2 = useChatAnywhereSessions(),
+     changeCurrentSessionId = _useChatAnywhereSessi2.changeCurrentSessionId,
+-    removeSession = _useChatAnywhereSessi2.removeSession;
++    removeSession = _useChatAnywhereSessi2.removeSession,
++    updateSession = _useChatAnywhereSessi2.updateSession;
+   var currentSessionId = useContextSelector(ChatAnywhereSessionsContext, function (v) {
+     return v.currentSessionId;
+   });
+@@ -140,17 +141,18 @@ export function InnerList(props) {
+     children: /*#__PURE__*/_jsx(HistoryPanel, {
+       items: items,
+       menu: [{
+-        key: 'delete',
+-        icon: /*#__PURE__*/_jsx(SparkDeleteLine, {}),
+-        danger: true,
+-        onClick: function () {
+-          var _onClick = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2(session) {
++        key: 'edit',
++        label: 'Rename',
++        icon: /*#__PURE__*/_jsx(SparkEditLine, {}),
++        onEdit: function () {
++          var _onEdit = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2(newName, session) {
+             return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+               while (1) switch (_context2.prev = _context2.next) {
+                 case 0:
+                   _context2.next = 2;
+-                  return removeSession({
+-                    id: session.key
++                  return updateSession({
++                    id: session.key,
++                    name: newName
+                   });
+                 case 2:
+                   return _context2.abrupt("return", _context2.sent);
+@@ -160,7 +162,33 @@ export function InnerList(props) {
+               }
+             }, _callee2);
+           }));
+-          function onClick(_x) {
++          function onEdit(_x, _x2) {
++            return _onEdit.apply(this, arguments);
++          }
++          return onEdit;
++        }()
++      }, {
++        key: 'delete',
++        icon: /*#__PURE__*/_jsx(SparkDeleteLine, {}),
++        danger: true,
++        onClick: function () {
++          var _onClick = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3(session) {
++            return _regeneratorRuntime().wrap(function _callee3$(_context3) {
++              while (1) switch (_context3.prev = _context3.next) {
++                case 0:
++                  _context3.next = 2;
++                  return removeSession({
++                    id: session.key
++                  });
++                case 2:
++                  return _context3.abrupt("return", _context3.sent);
++                case 3:
++                case "end":
++                  return _context3.stop();
++              }
++            }, _callee3);
++          }));
++          function onClick(_x3) {
+             return _onClick.apply(this, arguments);
+           }
+           return onClick;

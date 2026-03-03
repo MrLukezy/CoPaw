@@ -366,6 +366,15 @@ class SessionApi implements IAgentScopeRuntimeWebUISessionAPI {
         ...session,
       };
       localStorage.setItem(this.lsKey, JSON.stringify(this.sessionList));
+
+      // 调用后端 API 更新会话名称
+      if (session.id && session.name) {
+        try {
+          await api.updateChat(session.id, { name: session.name } as any);
+        } catch (error) {
+          console.error("Failed to update session name on backend:", error);
+        }
+      }
     }
 
     return [...this.sessionList];
