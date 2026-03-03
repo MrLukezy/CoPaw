@@ -93,8 +93,14 @@ class SuppressPathAccessLogFilter(logging.Filter):
             return True
 
 
-def setup_logger(level: int | str = logging.INFO):
-    """Configure logging to only output from this package (copaw), not deps."""
+def setup_logger(level: int | str = logging.INFO, log_dir: str | None = None):
+    """Configure logging to only output from this package (copaw), not deps.
+    
+    Args:
+        level: Log level (int or string like 'info', 'debug', etc.)
+        log_dir: Optional directory for log files. If provided, logs will also
+                 be written to a file in this directory.
+    """
     log_format = "%(asctime)s | %(message)s"
     datefmt = "%Y-%m-%d %H:%M:%S"
 
@@ -116,5 +122,17 @@ def setup_logger(level: int | str = logging.INFO):
         handler = logging.StreamHandler()
         handler.setFormatter(formatter)
         logger.addHandler(handler)
+        
+        # Add file handler if log_dir is specified
+        if log_dir:
+            log_dir = os.path.expanduser(log_dir)
+            os.makedirs(log_dir, exist_ok=True)
+            file_handler = logging.FileHandler(
+                os.path.join(log_dir, "copaw.log"),
+                encoding="utf-8",
+            )
+            file_formatter = logging.Formatter(log_format, datefmt)
+            file_handler.setFormatter(file_formatter)
+            logger.addHandler(file_handler)
 
     return logger
